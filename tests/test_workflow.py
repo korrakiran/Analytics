@@ -53,8 +53,11 @@ class Connection:
         assert readonly
         return Transaction()
 
-    async def execute(self, sql):
-        assert "statement_timeout" in sql
+    async def execute(self, sql, *args):
+        if "set_config" in sql:
+            assert args[0] in ("a", "b")
+        else:
+            assert "statement_timeout" in sql
 
     async def fetch(self, sql, *args):
         self.calls.append((sql, args))

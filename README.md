@@ -52,8 +52,8 @@ host can display how the answer was calculated.
 The service key grants access across tenants. Keep the API private, authenticate
 users in the host, authorize membership and derive tenant IDs server-side. Use
 TLS and network controls, rotate secrets, and use a dedicated least-privilege
-read-only PostgreSQL role with access only to approved reporting views. Add
-independent database tenant isolation where feasible. Review each view and
+read-only PostgreSQL role with access only to approved reporting views. The demo uses PostgreSQL row-level security with a transaction-local tenant
+context. Configure and verify equivalent database isolation in production. Review each view and
 metric with the data owner. Protect sensitive fields and query logs.
 
 Configure `DATABASE_URL`, `ANALYTICS_API_KEY` and `OPENAI_API_KEY`. The service
@@ -82,6 +82,18 @@ smoke tests do not establish production capacity.
 
 ## Tests
 
-See the test suite for examples and run `python -m pytest -q` with a dedicated
-PostgreSQL test instance configured as described in the tests. Never point
+Install dependencies and pytest, then run `python -m pytest -q`. The unit tests
+use a simulated database. Run `python demo.py` against the Compose stack for
+a real PostgreSQL and simulated model check. Never point
 tests or load generators at production data without a separate review.
+
+## Database isolation
+
+The service sets `app.tenant_id` locally inside each read-only transaction.
+The demo enables row-level security on the base table and uses a PostgreSQL 15+
+security-invoker view. See [db/init.sql](db/init.sql). The reader must not own
+the table, be a superuser, or have BYPASSRLS. Database owners should verify the
+actual host schema, grants and policies. A custom setting is writable by the
+database role, so it does not protect against a compromised service or arbitrary
+SQL execution by that role. The service's validated SQL compiler and the host's
+authorization remain essential. Review each returned plan for business accuracy.

@@ -57,5 +57,6 @@ async def execute_plan(plan, tenant, pool):
     sql, args = compile_query(plan, tenant)
     async with pool.acquire() as connection, connection.transaction(readonly=True):
         await connection.execute("SET LOCAL statement_timeout = '5s'")
+        await connection.execute("SELECT set_config('app.tenant_id', $1, true)", tenant)
         rows = await connection.fetch(sql, *args)
     return [{k: json_value(v) for k, v in dict(row).items()} for row in rows]
