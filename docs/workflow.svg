@@ -1,0 +1,133 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 659.7278749999999 1495.502" width="659.7278749999999" height="1495.502" style="--bg:#FFFFFF;--fg:#27272A;background:var(--bg)">
+<style>
+
+  text { font-family: 'Inter', system-ui, sans-serif; }
+  svg {
+    /* Derived from --bg and --fg (overridable via --line, --accent, etc.) */
+    --_text:          var(--fg);
+    --_text-sec:      var(--muted, color-mix(in srgb, var(--fg) 60%, var(--bg)));
+    --_text-muted:    var(--muted, color-mix(in srgb, var(--fg) 40%, var(--bg)));
+    --_text-faint:    color-mix(in srgb, var(--fg) 25%, var(--bg));
+    --_line:          var(--line, color-mix(in srgb, var(--fg) 50%, var(--bg)));
+    --_arrow:         var(--accent, color-mix(in srgb, var(--fg) 85%, var(--bg)));
+    --_node-fill:     var(--surface, color-mix(in srgb, var(--fg) 3%, var(--bg)));
+    --_node-stroke:   var(--border, color-mix(in srgb, var(--fg) 20%, var(--bg)));
+    --_group-fill:    var(--bg);
+    --_group-hdr:     color-mix(in srgb, var(--fg) 5%, var(--bg));
+    --_inner-stroke:  color-mix(in srgb, var(--fg) 12%, var(--bg));
+    --_key-badge:     color-mix(in srgb, var(--fg) 10%, var(--bg));
+  }
+</style>
+<defs>
+  <marker id="arrowhead" markerWidth="8" markerHeight="5" refX="7" refY="2.5" orient="auto">
+    <polygon points="0 0, 8 2.5, 0 5" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+  <marker id="arrowhead-start" markerWidth="8" markerHeight="5" refX="1" refY="2.5" orient="auto-start-reverse">
+    <polygon points="8 0, 0 2.5, 8 5" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+</defs>
+<g class="subgraph" data-id="host" data-label="Host application · authorization boundary">
+  <rect x="160.79137499999996" y="40" width="297.73199999999997" height="181.8" rx="0" ry="0" fill="var(--_group-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <rect x="160.79137499999996" y="40" width="297.73199999999997" height="28" rx="0" ry="0" fill="var(--_group-hdr)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="172.79137499999996" y="54" font-size="12" font-weight="600" fill="var(--_text-sec)" dy="4.199999999999999">Host application · authorization boundary</text>
+</g>
+<g class="subgraph" data-id="graph" data-label="Analytics LangGraph">
+  <rect x="135.21212500000001" y="519.9" width="484.5157499999999" height="728.9019999999999" rx="0" ry="0" fill="var(--_group-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <rect x="135.21212500000001" y="519.9" width="484.5157499999999" height="28" rx="0" ry="0" fill="var(--_group-hdr)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="147.21212500000001" y="533.9" font-size="12" font-weight="600" fill="var(--_text-sec)" dy="4.199999999999999">Analytics LangGraph</text>
+</g>
+<polyline class="edge" data-from="API" data-to="S" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="309.65737499999994,381 309.65737499999994,429" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="A" data-to="API" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="trusted service credential" points="309.65737499999994,205.8 309.65737499999994,344.1" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="S" data-to="P" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="309.65737499999994,465.9 309.657375,563.9" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Q" data-to="DB" data-style="dotted" data-arrow-start="false" data-arrow-end="true" data-label="read-only transaction" points="229.0534583333333,1046.1019999999999 229.0534583333333,1058.1019999999999 211.84487499999997,1058.1019999999999 211.84487499999997,1307.402 263.557,1307.402 263.557,1379.402" fill="none" stroke="var(--_line)" stroke-width="1" stroke-dasharray="4 4" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="P" data-to="O" data-style="dotted" data-arrow-start="false" data-arrow-end="true" data-label="one bounded model call" points="269.3207083333333,617.6999999999999 269.3207083333333,629.7 151.212125,629.7 151.212125,1290.802 99.49999999999997,1290.802 99.49999999999997,1379.402" fill="none" stroke="var(--_line)" stroke-width="1" stroke-dasharray="4 4" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="E" data-to="R" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="415.3241249999999,1232.802 415.324125,1290.802 458.28937499999995,1290.802 458.28937499999995,1302.802" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="U" data-to="A" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="309.65737499999994,120.9 309.65737499999994,168.9" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="P" data-to="C" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="349.99404166666665,617.7 349.99404166666665,629.7 381.40520833333335,629.7 381.40520833333335,665.7" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="C" data-to="Q" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="yes" points="349.17154166666666,826.8683333333333 349.17154166666666,871.102 262.474125,871.102 262.474125,975.402" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="C" data-to="B" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="no" points="413.638875,826.8683333333335 413.638875,871.102 517.5448749999999,871.102 517.5448749999999,1098.327" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Q" data-to="F" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="295.89479166666666,1046.1019999999999 295.89479166666666,1058.1019999999999 313.10337499999997,1058.1019999999999 313.10337499999997,1098.327" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="F" data-to="E" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="313.10337499999997,1152.127 313.10337499999997,1174.0145 415.324125,1174.0145 415.324125,1195.902" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="B" data-to="E" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="517.5448749999999,1135.227 517.5448749999999,1174.0145 415.324125,1174.0145 415.324125,1195.902" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<g class="edge-label" data-from="A" data-to="API" data-label="trusted service credential">
+  <rect x="240.15737499999994" y="270.8" width="138.82600000000002" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="309.57037499999996" y="285.95" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">trusted service credential</text>
+</g>
+<g class="edge-label" data-from="Q" data-to="DB" data-label="read-only transaction">
+  <rect x="204.05700000000002" y="1314.402" width="118.63000000000001" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="263.372" y="1329.5520000000001" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">read-only transaction</text>
+</g>
+<g class="edge-label" data-from="P" data-to="O" data-label="one bounded model call">
+  <rect x="35.999999999999964" y="1297.802" width="126.35199999999999" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="99.17599999999996" y="1312.952" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">one bounded model call</text>
+</g>
+<g class="edge-label" data-from="C" data-to="Q" data-label="yes">
+  <rect x="244.47412500000002" y="902.102" width="35.47" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="262.20912500000003" y="917.252" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">yes</text>
+</g>
+<g class="edge-label" data-from="C" data-to="B" data-label="no">
+  <rect x="502.54487499999993" y="902.102" width="29.53" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="517.3098749999999" y="917.252" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">no</text>
+</g>
+<g class="node" data-id="API" data-label="POST /query · tenant and question" data-shape="rectangle">
+  <rect x="187.90637499999997" y="344.1" width="243.50199999999995" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="309.65737499999994" y="362.55" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">POST /query · tenant and question</text>
+</g>
+<g class="node" data-id="S" data-label="START" data-shape="stadium">
+  <rect x="266.45237499999996" y="429" width="86.41" height="36.900000000000006" rx="18.450000000000003" ry="18.450000000000003" fill="#9ee4b7" stroke="#378a58" stroke-width="0.75" />
+  <text x="309.65737499999994" y="447.45" text-anchor="middle" font-size="13" font-weight="500" fill="#143524" dy="4.55">START</text>
+</g>
+<g class="node" data-id="DB" data-label="PostgreSQL
+analytics_sales view" data-shape="cylinder">
+  <rect x="181.4495" y="1386.402" width="164.21500000000003" height="53.80000000000001" fill="#eadcf7" stroke="none" />
+  <line x1="181.4495" y1="1386.402" x2="181.4495" y2="1440.202" stroke="#8557ad" stroke-width="0.75" />
+  <line x1="345.66450000000003" y1="1386.402" x2="345.66450000000003" y2="1440.202" stroke="#8557ad" stroke-width="0.75" />
+  <ellipse cx="263.557" cy="1440.202" rx="82.10750000000002" ry="7" fill="#eadcf7" stroke="#8557ad" stroke-width="0.75" />
+  <ellipse cx="263.557" cy="1386.402" rx="82.10750000000002" ry="7" fill="#eadcf7" stroke="#8557ad" stroke-width="0.75" />
+  <text x="263.557" y="1413.3020000000001" text-anchor="middle" font-size="13" font-weight="500" fill="#321b49"><tspan x="263.557" dy="-3.9000000000000012">PostgreSQL</tspan><tspan x="263.557" dy="16.900000000000002">analytics_sales view</tspan></text>
+</g>
+<g class="node" data-id="O" data-label="OpenAI API" data-shape="rectangle">
+  <rect x="45.5505" y="1379.402" width="107.899" height="36.900000000000006" rx="0" ry="0" fill="#eadcf7" stroke="#8557ad" stroke-width="0.75" />
+  <text x="99.5" y="1397.852" text-anchor="middle" font-size="13" font-weight="500" fill="#321b49" dy="4.55">OpenAI API</text>
+</g>
+<g class="node" data-id="R" data-label="Structured response to host" data-shape="rectangle">
+  <rect x="355.433875" y="1302.802" width="205.71099999999998" height="36.900000000000006" rx="0" ry="0" fill="#ffe2e1" stroke="#bf6460" stroke-width="0.75" />
+  <text x="458.289375" y="1321.252" text-anchor="middle" font-size="13" font-weight="500" fill="#52211e" dy="4.55">Structured response to host</text>
+</g>
+<g class="node" data-id="U" data-label="User question" data-shape="rectangle">
+  <rect x="247.55687499999993" y="84" width="124.20100000000001" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="309.65737499999994" y="102.45" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">User question</text>
+</g>
+<g class="node" data-id="A" data-label="Authenticate user and authorize tenant" data-shape="rectangle">
+  <rect x="176.79137499999996" y="168.9" width="265.73199999999997" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="309.65737499999994" y="187.35000000000002" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Authenticate user and authorize tenant</text>
+</g>
+<g class="node" data-id="P" data-label="plan_question · gpt-4.1-mini
+Produce a constrained JSON plan" data-shape="rectangle">
+  <rect x="188.64737499999998" y="563.9" width="242.01999999999998" height="53.800000000000004" rx="0" ry="0" fill="#d7eaff" stroke="#367ec0" stroke-width="0.75" />
+  <text x="309.657375" y="590.8" text-anchor="middle" font-size="13" font-weight="500" fill="#142d45"><tspan x="309.657375" dy="-3.9000000000000012">plan_question · gpt-4.1-mini</tspan><tspan x="309.657375" dy="16.900000000000002">Produce a constrained JSON plan</tspan></text>
+</g>
+<g class="node" data-id="C" data-label="Valid supported plan?" data-shape="diamond">
+  <polygon points="381.40520833333335,665.7 478.10620833333337,762.4010000000001 381.40520833333335,859.1020000000001 284.7042083333333,762.4010000000001" fill="#fff1c6" stroke="#c58d1f" stroke-width="0.75" />
+  <text x="381.40520833333335" y="762.4010000000001" text-anchor="middle" font-size="13" font-weight="500" fill="#392d06" dy="4.55">Valid supported plan?</text>
+</g>
+<g class="node" data-id="Q" data-label="query_database
+Compile allowlisted SQL
+Bind tenant and filter values" data-shape="rectangle">
+  <rect x="162.21212500000001" y="975.402" width="200.524" height="70.7" rx="0" ry="0" fill="#d9f2df" stroke="#388353" stroke-width="0.75" />
+  <text x="262.474125" y="1010.7520000000001" text-anchor="middle" font-size="13" font-weight="500" fill="#143524"><tspan x="262.474125" dy="-12.350000000000001">query_database</tspan><tspan x="262.474125" dy="16.900000000000002">Compile allowlisted SQL</tspan><tspan x="262.474125" dy="16.900000000000002">Bind tenant and filter values</tspan></text>
+</g>
+<g class="node" data-id="B" data-label="abstain · unsupported" data-shape="rectangle">
+  <rect x="431.36187499999994" y="1098.327" width="172.36599999999999" height="36.900000000000006" rx="0" ry="0" fill="#ffe2e1" stroke="#bf6460" stroke-width="0.75" />
+  <text x="517.5448749999999" y="1116.777" text-anchor="middle" font-size="13" font-weight="500" fill="#52211e" dy="4.55">abstain · unsupported</text>
+</g>
+<g class="node" data-id="F" data-label="format_result
+Rows, columns and plan" data-shape="rectangle">
+  <rect x="222.844875" y="1098.327" width="180.51699999999997" height="53.800000000000004" rx="0" ry="0" fill="#d9f2df" stroke="#388353" stroke-width="0.75" />
+  <text x="313.10337499999997" y="1125.227" text-anchor="middle" font-size="13" font-weight="500" fill="#143524"><tspan x="313.10337499999997" dy="-3.9000000000000012">format_result</tspan><tspan x="313.10337499999997" dy="16.900000000000002">Rows, columns and plan</tspan></text>
+</g>
+<g class="node" data-id="E" data-label="END" data-shape="stadium">
+  <rect x="381.011125" y="1195.902" width="68.62599999999999" height="36.900000000000006" rx="18.450000000000003" ry="18.450000000000003" fill="#9ee4b7" stroke="#378a58" stroke-width="0.75" />
+  <text x="415.324125" y="1214.352" text-anchor="middle" font-size="13" font-weight="500" fill="#143524" dy="4.55">END</text>
+</g>
+</svg>

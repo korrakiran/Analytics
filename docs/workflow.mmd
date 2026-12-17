@@ -1,0 +1,30 @@
+flowchart TB
+  subgraph host[Host application · authorization boundary]
+    U[User question] --> A[Authenticate user and authorize tenant]
+  end
+  A -->|trusted service credential| API[POST /query · tenant and question]
+  API --> S([START])
+  subgraph graph[Analytics LangGraph]
+    S --> P[plan_question · gpt-4.1-mini<br/>Produce a constrained JSON plan]
+    P --> C{Valid supported plan?}
+    C -->|yes| Q[query_database<br/>Compile allowlisted SQL<br/>Bind tenant and filter values]
+    C -->|no| B[abstain · unsupported]
+    Q --> F[format_result<br/>Rows, columns and plan]
+    F --> E([END])
+    B --> E
+  end
+  Q -.->|read-only transaction| DB[(PostgreSQL<br/>analytics_sales view)]
+  P -.->|one bounded model call| O[OpenAI API]
+  E --> R[Structured response to host]
+  classDef model fill:#d7eaff,stroke:#367ec0,color:#142d45
+  classDef step fill:#d9f2df,stroke:#388353,color:#143524
+  classDef source fill:#eadcf7,stroke:#8557ad,color:#321b49
+  classDef choice fill:#fff1c6,stroke:#c58d1f,color:#392d06
+  classDef terminal fill:#9ee4b7,stroke:#378a58,color:#143524
+  classDef result fill:#ffe2e1,stroke:#bf6460,color:#52211e
+  class P model
+  class Q,F step
+  class DB,O source
+  class C choice
+  class S,E terminal
+  class B,R result
